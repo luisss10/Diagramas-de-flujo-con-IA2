@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recetas Rápidas</title>
+  <style>
+    :root{
+      --accent: #FF6B6B;
+      --accent2: #FF9A8B;
+      --bg: #FFF5F5;
+      --shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --radius: 16px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+
+    body{
+      margin:0;
+      background: linear-gradient(135deg,#FFF1F1,#FFDADA);
+      color:#1e293b;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    header{
+      width:100%;
+      text-align:center;
+      padding:2rem 1rem 1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    header h1{
+      font-size:2rem;
+      color:var(--accent);
+      margin:.2rem 0;
+    }
+
+    .hero{
+      position:relative;
+      width:600px;
+      height:600px;
+      overflow:hidden;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      animation: floatUp .8s ease both;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform 1.5s ease;
+      border-radius:var(--radius);
+    }
+
+    .hero:hover img{transform:scale(1.05)}
+
+    .caption{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.6) 100%);
+      color:white;
+      padding:2rem;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+
+    .caption h2{
+      margin:0;font-size:2rem;
+    }
+
+    .content{
+      max-width:900px;
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:2.5rem;
+      margin:2.5rem 1rem;
+      animation: fadeInUp .9s ease both;
+    }
+
+    .content h3{margin-top:0;color:var(--accent2)}
+
+    a.back{
+      text-decoration:none;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      color:white;
+      padding:.8rem 1.2rem;
+      border-radius:10px;
+      box-shadow:0 6px 16px rgba(255,107,107,0.25);
+      transition:transform .2s ease;
+      font-size:1rem;
+    }
+    a.back:hover{transform:translateY(-3px)}
+
+    footer{
+      margin-bottom:2rem;
+      color:#475569;
+      font-size:.9rem;
+    }
+
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes floatUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Recetas Rápidas ⚡</h1>
+    <p>Platillos listos en pocos minutos, perfectos para un día ocupado.</p>
+  </header>
+
+  <section class="hero">
+    <img src="diag1.png" alt="Imagen de receta rápida" />
+    <div class="caption">
+      <h2>Listo en minutos — Sabores que sorprenden</h2>
+    </div>
+  </section>
+
+  <section class="content">
+    <h3>Descripción</h3>
+    <p>Las recetas rápidas están pensadas para quienes quieren comer delicioso sin pasar horas en la cocina. Aquí encontrarás ideas con ingredientes sencillos y pasos claros, pero con resultados dignos de un chef.</p>
+
+    <h3>Ejemplos de recetas:</h3>
+    <ul>
+      <li>Pasta cremosa al limón</li>
+      <li>Tacos exprés de pollo</li>
+      <li>Ensalada de garbanzos mediterránea</li>
+      <li>Omelette de espinacas y queso</li>
+    </ul>
+
+    <p>Explora más recetas y sorprende a tu familia con platillos sencillos y llenos de sabor.</p>
+  </section>
+
+  <footer>
+    <a class="back" href="index.html">← Volver al inicio</a>
+  </footer>
+</body>
+</html>

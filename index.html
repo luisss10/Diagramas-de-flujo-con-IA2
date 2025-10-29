@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página de recetas — Inicio</title>
+  <style>
+    :root{
+      --bg1: #FFDEE9;
+      --bg2: #B5FFFC;
+      --card: rgba(255,255,255,0.85);
+      --accent: #FF6B6B;
+      --accent-2: #4D96FF;
+      --glass-blur: 10px;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(16,24,40,0.12);
+      --space: 1.1rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:3rem;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#0f172a;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+      border-radius: calc(var(--radius) + 8px);
+      padding:2rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid rgba(255,255,255,0.6);
+      animation: floatIn .7s cubic-bezier(.2,.9,.3,1) both;
+    }
+
+    header{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      margin-bottom:1.25rem;
+    }
+
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background: conic-gradient(from 90deg at 50% 50%, var(--accent), #FFB06B, var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      transform: rotate(-8deg);
+      transition: transform .35s ease;
+    }
+    .logo:hover{transform: rotate(0deg) scale(1.03)}
+
+    h1{font-size:1.6rem;margin:0}
+    p.lead{margin:0;color:#1f2937;opacity:.85}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.4rem}
+
+    .card{
+      background: var(--card);
+      border-radius:var(--radius);
+      padding:1.15rem;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      border:1px solid rgba(13,20,30,0.04);
+      transform-origin:center;
+      transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+      display:flex;flex-direction:column;gap:.7rem;
+      min-height:140px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+    }
+
+    .card:before{
+      content:"";
+      position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), transparent 40%), linear-gradient(135deg, rgba(255,107,107,0.09), rgba(77,150,255,0.06));
+      transform: translate3d(0,0,0) rotate(15deg);
+      transition: transform .6s ease;
+    }
+
+    .card:hover{transform: translateY(-8px) scale(1.01); box-shadow: 0 18px 38px rgba(16,24,40,0.12)}
+    .card:hover:before{transform: translate3d(6px,-6px,0) rotate(35deg)}
+
+    .card h3{margin:0;font-size:1.05rem}
+    .card p{margin:0;color:#334155;font-size:.95rem;opacity:.9}
+
+    .btn-row{display:flex;gap:.6rem;margin-top:auto}
+    .btn{
+      border:0;padding:.6rem .85rem;border-radius:10px;font-weight:600;letter-spacing:.2px;background:linear-gradient(90deg,var(--accent),#FF9A8B);color:white;text-decoration:none;box-shadow:0 8px 20px rgba(255,107,107,0.14);transition:transform .18s ease, box-shadow .18s ease;display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem
+    }
+    .btn.alt{background:linear-gradient(90deg,var(--accent-2),#7FD1FF);box-shadow:0 8px 20px rgba(77,150,255,0.12)}
+    .btn:active{transform:translateY(2px)}
+
+    .hero-emoji{font-size:1.5rem}
+
+    footer{margin-top:1.2rem;text-align:center;color:#475569;font-size:.9rem}
+
+    @keyframes floatIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">RC</div>
+      <div>
+        <h1>Recetas de cocina — Varias ideas</h1>
+        <p class="lead">Cuatro colecciones rápidas y coloridas para inspirarte en la cocina. Haz clic en cualquiera para ver más.</p>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Listado de recetas">
+
+      <article class="card" onclick="location.href='receta1.html'" role="link" tabindex="0">
+        <h3>Recetas rápidas <span class="hero-emoji">⚡</span></h3>
+        <p>Platos listos en 20-30 minutos: ideal para cenas entre semana.</p>
+        <div class="btn-row">
+          <a class="btn" href="receta1.html">Ir a Recetas rápidas</a>
+          <a class="btn alt" href="#">Favoritos</a>
+        </div>
+      </article>
+
+      <article class="card" onclick="location.href='receta2.html'" role="link" tabindex="0">
+        <h3>Recetas saludables <span class="hero-emoji">🥗</span></h3>
+        <p>Opciones balanceadas, ricas en verduras y con alternativas vegetarianas.</p>
+        <div class="btn-row">
+          <a class="btn" href="receta2.html">Ir a Saludables</a>
+          <a class="btn alt" href="#">Consejos</a>
+        </div>
+      </article>
+
+      <article class="card" onclick="location.href='receta3.html'" role="link" tabindex="0">
+        <h3>Recetas de confort <span class="hero-emoji">🍲</span></h3>
+        <p>Sopas, guisos y platillos que abrazan el alma — perfectos para días fríos.</p>
+        <div class="btn-row">
+          <a class="btn" href="receta3.html">Ir a Confort</a>
+          <a class="btn alt" href="#">Ideas</a>
+        </div>
+      </article>
+
+      <article class="card" onclick="location.href='receta4.html'" role="link" tabindex="0">
+        <h3>Postres y dulces <span class="hero-emoji">🍰</span></h3>
+        <p>Tentaciones fáciles: desde galletas hasta postres sin horno.</p>
+        <div class="btn-row">
+          <a class="btn" href="receta4.html">Ir a Postres</a>
+          <a class="btn alt" href="#">Sugerencias</a>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>
+      Diseño moderno • Animaciones sutiles • Accesible y responsive
+    </

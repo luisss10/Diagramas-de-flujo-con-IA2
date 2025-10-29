@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recetas Saludables</title>
+  <style>
+    :root{
+      --accent: #4CAF50;
+      --accent2: #8BC34A;
+      --bg: #F0FFF0;
+      --shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --radius: 16px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+
+    body{
+      margin:0;
+      background: linear-gradient(135deg,#F0FFF0,#DFFFD6);
+      color:#1e293b;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    header{
+      width:100%;
+      text-align:center;
+      padding:2rem 1rem 1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    header h1{
+      font-size:2rem;
+      color:var(--accent);
+      margin:.2rem 0;
+    }
+
+    .hero{
+      position:relative;
+      width:600px;
+      height:600px;
+      overflow:hidden;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      animation: floatUp .8s ease both;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform 1.5s ease;
+      border-radius:var(--radius);
+    }
+
+    .hero:hover img{transform:scale(1.05)}
+
+    .caption{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.6) 100%);
+      color:white;
+      padding:2rem;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+
+    .caption h2{
+      margin:0;font-size:2rem;
+    }
+
+    .content{
+      max-width:900px;
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:2.5rem;
+      margin:2.5rem 1rem;
+      animation: fadeInUp .9s ease both;
+    }
+
+    .content h3{margin-top:0;color:var(--accent2)}
+
+    a.back{
+      text-decoration:none;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      color:white;
+      padding:.8rem 1.2rem;
+      border-radius:10px;
+      box-shadow:0 6px 16px rgba(76,175,80,0.25);
+      transition:transform .2s ease;
+      font-size:1rem;
+    }
+    a.back:hover{transform:translateY(-3px)}
+
+    footer{
+      margin-bottom:2rem;
+      color:#475569;
+      font-size:.9rem;
+    }
+
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes floatUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Recetas Saludables 🥗</h1>
+    <p>Opciones balanceadas, nutritivas y fáciles de preparar para cada día.</p>
+  </header>
+
+  <section class="hero">
+    <img src="saludable.png" alt="Imagen de receta saludable" />
+    <div class="caption">
+      <h2>Saludable y delicioso en cada bocado</h2>
+    </div>
+  </section>
+
+  <section class="content">
+    <h3>Descripción</h3>
+    <p>Estas recetas saludables combinan sabor y nutrición, ideales para mantener una dieta equilibrada sin renunciar a platos deliciosos. Ingredientes frescos y preparaciones simples para tu bienestar.</p>
+
+    <h3>Ejemplos de recetas:</h3>
+    <ul>
+      <li>Ensalada de quinoa con verduras</li>
+      <li>Sopa de lentejas ligera</li>
+      <li>Bowl de vegetales al horno</li>
+      <li>Smoothie verde energético</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a class="back" href="index.html">← Volver al inicio</a>
+  </footer>
+</body>
+</html>
